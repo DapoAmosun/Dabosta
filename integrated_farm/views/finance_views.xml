@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Expenses -->
+    <record id="view_farm_expense_form" model="ir.ui.view">
+        <field name="name">farm.expense.form</field>
+        <field name="model">farm.expense</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_create_bill" type="object" string="Create Vendor Bill"
+                            class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" type="object" string="Cancel"
+                            invisible="state not in ('draft', 'confirmed')"/>
+                    <button name="action_reset" type="object" string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,billed"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_bill" type="object" class="oe_stat_button"
+                                icon="fa-file-text-o" invisible="not move_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Vendor Bill</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="description"/>
+                            <field name="category_id"/>
+                            <field name="date"/>
+                            <field name="farm_id"/>
+                            <field name="partner_id"/>
+                        </group>
+                        <group>
+                            <field name="amount"/>
+                            <field name="tax_ids" widget="many2many_tags"/>
+                            <field name="flock_id"/>
+                            <field name="animal_id"/>
+                            <field name="cycle_id"/>
+                            <field name="payment_state" invisible="not move_id"/>
+                            <field name="move_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes..."/>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_farm_expense_list" model="ir.ui.view">
+        <field name="name">farm.expense.list</field>
+        <field name="model">farm.expense</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="date"/>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="category_id"/>
+                <field name="partner_id" optional="show"/>
+                <field name="flock_id" optional="show"/>
+                <field name="farm_id" optional="hide"/>
+                <field name="amount" sum="Total"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_expense_search" model="ir.ui.view">
+        <field name="name">farm.expense.search</field>
+        <field name="model">farm.expense</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="description"/>
+                <field name="partner_id"/>
+                <field name="flock_id"/>
+                <field name="cycle_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="to_bill" string="To Bill" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="this_month" string="This Month"
+                        domain="[('date', '&gt;=', context_today().replace(day=1).strftime('%Y-%m-%d'))]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                    <filter name="group_flock" string="Flock" context="{'group_by': 'flock_id'}"/>
+                    <filter name="group_cycle" string="Crop Cycle" context="{'group_by': 'cycle_id'}"/>
+                    <filter name="group_farm" string="Farm" context="{'group_by': 'farm_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_expense" model="ir.actions.act_window">
+        <field name="name">Farm Expenses</field>
+        <field name="res_model">farm.expense</field>
+        <field name="view_mode">list,form,graph,pivot</field>
+    </record>
+
+    <!-- Sales -->
+    <record id="view_farm_sale_form" model="ir.ui.view">
+        <field name="name">farm.sale.form</field>
+        <field name="model">farm.sale</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_confirm" type="object" string="Confirm" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_create_invoice" type="object" string="Create Invoice"
+                            class="btn-primary" invisible="state != 'confirmed'"/>
+                    <button name="action_cancel" type="object" string="Cancel" invisible="state != 'draft'"/>
+                    <button name="action_reset" type="object" string="Reset to Draft"
+                            invisible="state != 'cancelled'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,confirmed,invoiced"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_invoice" type="object" class="oe_stat_button"
+                                icon="fa-pencil-square-o" invisible="not move_id">
+                            <div class="o_stat_info">
+                                <span class="o_stat_text">Invoice</span>
+                            </div>
+                        </button>
+                    </div>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="partner_id" readonly="state != 'draft'"/>
+                            <field name="farm_id" readonly="state != 'draft'"/>
+                        </group>
+                        <group>
+                            <field name="date" readonly="state != 'draft'"/>
+                            <field name="payment_state" invisible="not move_id"/>
+                            <field name="move_id" invisible="1"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="currency_id" invisible="1"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Lines" name="lines">
+                            <field name="line_ids" readonly="state != 'draft'">
+                                <list editable="bottom">
+                                    <field name="sale_type"/>
+                                    <field name="animal_id"
+                                           readonly="sale_type != 'animal'"/>
+                                    <field name="flock_id" readonly="sale_type not in ('bird', 'egg', 'other')"/>
+                                    <field name="cycle_id" readonly="sale_type not in ('crop', 'other')" optional="show"/>
+                                    <field name="product_id"/>
+                                    <field name="name"/>
+                                    <field name="qty"/>
+                                    <field name="price_unit"/>
+                                    <field name="tax_ids" widget="many2many_tags" optional="show"/>
+                                    <field name="subtotal" sum="Total"/>
+                                    <field name="farm_id" column_invisible="1"/>
+                                    <field name="currency_id" column_invisible="1"/>
+                                </list>
+                            </field>
+                            <group class="oe_subtotal_footer">
+                                <field name="amount_untaxed"/>
+                            </group>
+                        </page>
+                        <page string="Notes" name="notes"><field name="note"/></page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_farm_sale_list" model="ir.ui.view">
+        <field name="name">farm.sale.list</field>
+        <field name="model">farm.sale</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="date"/>
+                <field name="partner_id"/>
+                <field name="farm_id" optional="hide"/>
+                <field name="amount_untaxed" sum="Total"/>
+                <field name="payment_state" optional="show"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_sale_search" model="ir.ui.view">
+        <field name="name">farm.sale.search</field>
+        <field name="model">farm.sale</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <filter name="draft" string="Draft" domain="[('state', '=', 'draft')]"/>
+                <filter name="to_invoice" string="To Invoice" domain="[('state', '=', 'confirmed')]"/>
+                <filter name="invoiced" string="Invoiced" domain="[('state', '=', 'invoiced')]"/>
+                <group>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_sale" model="ir.actions.act_window">
+        <field name="name">Farm Sales</field>
+        <field name="res_model">farm.sale</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Sale lines (analysis) -->
+    <record id="view_farm_sale_line_list" model="ir.ui.view">
+        <field name="name">farm.sale.line.list</field>
+        <field name="model">farm.sale.line</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0">
+                <field name="date"/>
+                <field name="sale_id"/>
+                <field name="partner_id"/>
+                <field name="sale_type"/>
+                <field name="name"/>
+                <field name="qty" sum="Qty"/>
+                <field name="subtotal" sum="Total"/>
+                <field name="sale_state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_sale_line_search" model="ir.ui.view">
+        <field name="name">farm.sale.line.search</field>
+        <field name="model">farm.sale.line</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="sale_id"/>
+                <field name="partner_id"/>
+                <field name="name"/>
+                <filter name="confirmed" string="Confirmed / Invoiced"
+                        domain="[('sale_state', 'in', ('confirmed', 'invoiced'))]"/>
+                <group>
+                    <filter name="group_type" string="Sale Type" context="{'group_by': 'sale_type'}"/>
+                    <filter name="group_partner" string="Customer" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_month" string="Month" context="{'group_by': 'date:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_sale_analysis" model="ir.actions.act_window">
+        <field name="name">Sales Analysis</field>
+        <field name="res_model">farm.sale.line</field>
+        <field name="view_mode">graph,pivot,list</field>
+        <field name="context">{'search_default_confirmed': 1}</field>
+    </record>
+</odoo>

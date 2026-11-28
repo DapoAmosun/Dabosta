@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+    <record id="seq_farm_flock" model="ir.sequence">
+        <field name="name">Farm Flock</field>
+        <field name="code">farm.flock</field>
+        <field name="prefix">FLK/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_farm_hatchery_batch" model="ir.sequence">
+        <field name="name">Farm Hatchery Batch</field>
+        <field name="code">farm.hatchery.batch</field>
+        <field name="prefix">HTC/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_farm_breeding" model="ir.sequence">
+        <field name="name">Farm Breeding</field>
+        <field name="code">farm.breeding</field>
+        <field name="prefix">BRD/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_farm_expense" model="ir.sequence">
+        <field name="name">Farm Expense</field>
+        <field name="code">farm.expense</field>
+        <field name="prefix">EXP/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+    <record id="seq_farm_sale" model="ir.sequence">
+        <field name="name">Farm Sale</field>
+        <field name="code">farm.sale</field>
+        <field name="prefix">FS/%(year)s/</field>
+        <field name="padding">4</field>
+    </record>
+</odoo>

@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Species -->
+    <record id="view_farm_species_form" model="ir.ui.view">
+        <field name="name">farm.species.form</field>
+        <field name="model">farm.species</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="code"/>
+                            <field name="category"/>
+                            <field name="purpose"/>
+                        </group>
+                        <group>
+                            <field name="gestation_days" invisible="category != 'livestock'"/>
+                            <field name="incubation_days" invisible="category != 'poultry'"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_farm_species_list" model="ir.ui.view">
+        <field name="name">farm.species.list</field>
+        <field name="model">farm.species</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="category"/>
+                <field name="purpose"/>
+                <field name="gestation_days"/>
+                <field name="incubation_days"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_species_search" model="ir.ui.view">
+        <field name="name">farm.species.search</field>
+        <field name="model">farm.species</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <filter name="livestock" string="Livestock" domain="[('category', '=', 'livestock')]"/>
+                <filter name="poultry" string="Poultry" domain="[('category', '=', 'poultry')]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_species" model="ir.actions.act_window">
+        <field name="name">Species &amp; Bird Types</field>
+        <field name="res_model">farm.species</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Housing -->
+    <record id="view_farm_housing_form" model="ir.ui.view">
+        <field name="name">farm.housing.form</field>
+        <field name="model">farm.housing</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="farm_id"/>
+                            <field name="housing_type"/>
+                        </group>
+                        <group>
+                            <field name="capacity"/>
+                            <field name="animal_count"/>
+                            <field name="bird_count"/>
+                            <field name="active"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Notes..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_farm_housing_list" model="ir.ui.view">
+        <field name="name">farm.housing.list</field>
+        <field name="model">farm.housing</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="farm_id"/>
+                <field name="housing_type"/>
+                <field name="capacity"/>
+                <field name="animal_count"/>
+                <field name="bird_count"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_housing_search" model="ir.ui.view">
+        <field name="name">farm.housing.search</field>
+        <field name="model">farm.housing</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="farm_id"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'housing_type'}"/>
+                    <filter name="group_farm" string="Farm" context="{'group_by': 'farm_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_housing" model="ir.actions.act_window">
+        <field name="name">Pens, Houses &amp; Coops</field>
+        <field name="res_model">farm.housing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <!-- Expense categories -->
+    <record id="view_farm_expense_category_list" model="ir.ui.view">
+        <field name="name">farm.expense.category.list</field>
+        <field name="model">farm.expense.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="name"/>
+                <field name="account_id"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_farm_expense_category" model="ir.actions.act_window">
+        <field name="name">Expense Categories</field>
+        <field name="res_model">farm.expense.category</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <!-- Vaccination protocols -->
+    <record id="view_farm_vaccination_schedule_form" model="ir.ui.view">
+        <field name="name">farm.vaccination.schedule.form</field>
+        <field name="model">farm.vaccination.schedule</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="event_type"/>
+                            <field name="species_ids" widget="many2many_tags"/>
+                            <field name="sequence"/>
+                            <field name="active"/>
+                        </group>
+                        <group>
+                            <field name="age_days"/>
+                            <field name="repeat_every_days"/>
+                            <field name="repeat_count"/>
+                            <field name="product_id"/>
+                            <field name="dose_per_head"/>
+                            <field name="route"/>
+                        </group>
+                    </group>
+                    <field name="note" placeholder="Instructions, precautions..."/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_farm_vaccination_schedule_list" model="ir.ui.view">
+        <field name="name">farm.vaccination.schedule.list</field>
+        <field name="model">farm.vaccination.schedule</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="event_type"/>
+                <field name="species_ids" widget="many2many_tags"/>
+                <field name="age_days"/>
+                <field name="repeat_every_days"/>
+                <field name="repeat_count"/>
+                <field name="product_id" optional="show"/>
+                <field name="route" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_farm_vaccination_schedule_search" model="ir.ui.view">
+        <field name="name">farm.vaccination.schedule.search</field>
+        <field name="model">farm.vaccination.schedule</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="species_ids"/>
+                <group>
+                    <filter name="group_type" string="Type" context="{'group_by': 'event_type'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_farm_vaccination_schedule" model="ir.actions.act_window">
+        <field name="name">Vaccination Protocols</field>
+        <field name="res_model">farm.vaccination.schedule</field>
+        <field name="view_mode">list,form</field>
+    </record>
+</odoo>

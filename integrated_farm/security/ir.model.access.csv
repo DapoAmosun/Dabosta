@@ -1,0 +1,54 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_farm_animal_user,farm.animal user,model_farm_animal,group_farm_user,1,1,1,0
+access_farm_animal_manager,farm.animal manager,model_farm_animal,group_farm_manager,1,1,1,1
+access_farm_animal_weight_user,farm.animal.weight user,model_farm_animal_weight,group_farm_user,1,1,1,0
+access_farm_animal_weight_manager,farm.animal.weight manager,model_farm_animal_weight,group_farm_manager,1,1,1,1
+access_farm_milk_record_user,farm.milk.record user,model_farm_milk_record,group_farm_user,1,1,1,0
+access_farm_milk_record_manager,farm.milk.record manager,model_farm_milk_record,group_farm_manager,1,1,1,1
+access_farm_flock_user,farm.flock user,model_farm_flock,group_farm_user,1,1,1,0
+access_farm_flock_manager,farm.flock manager,model_farm_flock,group_farm_manager,1,1,1,1
+access_farm_flock_loss_user,farm.flock.loss user,model_farm_flock_loss,group_farm_user,1,1,1,0
+access_farm_flock_loss_manager,farm.flock.loss manager,model_farm_flock_loss,group_farm_manager,1,1,1,1
+access_farm_flock_weight_user,farm.flock.weight user,model_farm_flock_weight,group_farm_user,1,1,1,0
+access_farm_flock_weight_manager,farm.flock.weight manager,model_farm_flock_weight,group_farm_manager,1,1,1,1
+access_farm_egg_production_user,farm.egg.production user,model_farm_egg_production,group_farm_user,1,1,1,0
+access_farm_egg_production_manager,farm.egg.production manager,model_farm_egg_production,group_farm_manager,1,1,1,1
+access_farm_hatchery_batch_user,farm.hatchery.batch user,model_farm_hatchery_batch,group_farm_user,1,1,1,0
+access_farm_hatchery_batch_manager,farm.hatchery.batch manager,model_farm_hatchery_batch,group_farm_manager,1,1,1,1
+access_farm_breeding_user,farm.breeding user,model_farm_breeding,group_farm_user,1,1,1,0
+access_farm_breeding_manager,farm.breeding manager,model_farm_breeding,group_farm_manager,1,1,1,1
+access_farm_health_event_user,farm.health.event user,model_farm_health_event,group_farm_user,1,1,1,0
+access_farm_health_event_manager,farm.health.event manager,model_farm_health_event,group_farm_manager,1,1,1,1
+access_farm_feed_log_user,farm.feed.log user,model_farm_feed_log,group_farm_user,1,1,1,0
+access_farm_feed_log_manager,farm.feed.log manager,model_farm_feed_log,group_farm_manager,1,1,1,1
+access_farm_expense_user,farm.expense user,model_farm_expense,group_farm_user,1,1,1,0
+access_farm_expense_manager,farm.expense manager,model_farm_expense,group_farm_manager,1,1,1,1
+access_farm_sale_user,farm.sale user,model_farm_sale,group_farm_user,1,1,1,0
+access_farm_sale_manager,farm.sale manager,model_farm_sale,group_farm_manager,1,1,1,1
+access_farm_sale_line_user,farm.sale.line user,model_farm_sale_line,group_farm_user,1,1,1,0
+access_farm_sale_line_manager,farm.sale.line manager,model_farm_sale_line,group_farm_manager,1,1,1,1
+access_farm_housing_user,farm.housing user,model_farm_housing,group_farm_user,1,1,1,0
+access_farm_housing_manager,farm.housing manager,model_farm_housing,group_farm_manager,1,1,1,1
+access_farm_farm_user,farm.farm user,model_farm_farm,group_farm_user,1,0,0,0
+access_farm_farm_manager,farm.farm manager,model_farm_farm,group_farm_manager,1,1,1,1
+access_farm_species_user,farm.species user,model_farm_species,group_farm_user,1,0,0,0
+access_farm_species_manager,farm.species manager,model_farm_species,group_farm_manager,1,1,1,1
+access_farm_vaccination_schedule_user,farm.vaccination.schedule user,model_farm_vaccination_schedule,group_farm_user,1,0,0,0
+access_farm_vaccination_schedule_manager,farm.vaccination.schedule manager,model_farm_vaccination_schedule,group_farm_manager,1,1,1,1
+access_farm_expense_category_user,farm.expense.category user,model_farm_expense_category,group_farm_user,1,0,0,0
+access_farm_expense_category_manager,farm.expense.category manager,model_farm_expense_category,group_farm_manager,1,1,1,1
+access_farm_field_user,farm.field user,model_farm_field,group_farm_user,1,1,1,0
+access_farm_field_manager,farm.field manager,model_farm_field,group_farm_manager,1,1,1,1
+access_farm_crop_cycle_user,farm.crop.cycle user,model_farm_crop_cycle,group_farm_user,1,1,1,0
+access_farm_crop_cycle_manager,farm.crop.cycle manager,model_farm_crop_cycle,group_farm_manager,1,1,1,1
+access_farm_crop_operation_user,farm.crop.operation user,model_farm_crop_operation,group_farm_user,1,1,1,0
+access_farm_crop_operation_manager,farm.crop.operation manager,model_farm_crop_operation,group_farm_manager,1,1,1,1
+access_farm_crop_harvest_user,farm.crop.harvest user,model_farm_crop_harvest,group_farm_user,1,1,1,0
+access_farm_crop_harvest_manager,farm.crop.harvest manager,model_farm_crop_harvest,group_farm_manager,1,1,1,1
+access_farm_crop_user,farm.crop user,model_farm_crop,group_farm_user,1,0,0,0
+access_farm_crop_manager,farm.crop manager,model_farm_crop,group_farm_manager,1,1,1,1
+access_farm_crop_calendar_user,farm.crop.calendar user,model_farm_crop_calendar,group_farm_user,1,0,0,0
+access_farm_crop_calendar_manager,farm.crop.calendar manager,model_farm_crop_calendar,group_farm_manager,1,1,1,1
+access_other_harvest_user,other harvest user,model_farm_other_harvest,group_farm_user,1,1,1,0
+access_other_harvest_manager,other harvest manager,model_farm_other_harvest,group_farm_manager,1,1,1,1
+access_harvest_allocation_user,harvest allocation user,model_farm_harvest_allocation,group_farm_user,1,1,1,1
