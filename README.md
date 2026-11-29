@@ -1,2 +1,0 @@
-# Dabosta
-Company Name
